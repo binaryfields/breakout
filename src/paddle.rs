@@ -18,6 +18,10 @@ impl Paddle {
         }
     }
 
+    pub fn center_x(&self) -> f32 {
+        self.rect.x + self.rect.w / 2.0
+    }
+
     pub fn move_to(&mut self, x: f32) {
         self.rect.x = (x - self.rect.w / 2.0).clamp(0.0, SCREEN_W - self.rect.w);
     }

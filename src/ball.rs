@@ -1,5 +1,5 @@
 use ggez::glam::Vec2;
-use ggez::graphics::{Canvas, DrawParam};
+use ggez::graphics::{Canvas, DrawParam, Rect};
 
 use crate::assets::Assets;
 use crate::constants::*;
@@ -17,6 +17,15 @@ impl Ball {
             vel: Vec2::ZERO,
             radius: BALL_RADIUS,
         }
+    }
+
+    pub fn bounding_box(&self) -> Rect {
+        Rect::new(
+            self.pos.x - self.radius,
+            self.pos.y - self.radius,
+            self.radius * 2.0,
+            self.radius * 2.0,
+        )
     }
 
     pub fn update(&mut self, dt: f32) {
